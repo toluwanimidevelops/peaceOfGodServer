@@ -33,3 +33,6 @@ const testimonySchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+const Testimony = mongoose.model("Testimony", testimonySchema);
+export default Testimony;

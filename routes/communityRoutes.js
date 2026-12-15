@@ -5,6 +5,6 @@ import {
 } from "../controllers/communityControllers.js";
 import { Auth } from "../middleware/authMiddleware.js";
 const router = express.Router();
-router.push("/", JoinCommunity);
+router.post("/", JoinCommunity);
 router.get("/", Auth, GetAllCommunity);
 export default router;
