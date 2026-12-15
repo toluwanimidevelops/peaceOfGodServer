@@ -27,7 +27,7 @@ export const createEvent = async (req, res) => {
       });
     }
 
-    const newEvent = new Event.create({
+    const newEvent = await Event.create({
       image,
       title,
       location,
@@ -41,8 +41,6 @@ export const createEvent = async (req, res) => {
       isPublished,
       publishedAt: isPublished ? new Date() : undefined,
     });
-
-    
 
     res.status(201).json({
       success: true,
