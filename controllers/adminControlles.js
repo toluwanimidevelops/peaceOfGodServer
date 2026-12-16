@@ -27,3 +27,16 @@ export const Login = async (req, res) => {
     });
   }
 };
+export const verifyToken = async (req, res) => {
+  try {
+    res.status(200).json({
+      success: true,
+      message: "Token Verified",
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
