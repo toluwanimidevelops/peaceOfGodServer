@@ -6,7 +6,7 @@ export const Login = async (req, res) => {
       email === process.env.ADMINEMAIL &&
       password === process.env.ADMINPASSWORD
     ) {
-      const token = jwt.sign({ email, role: "admin" }, process.env.JWT_SECRET, {
+      const token = jwt.sign({ email, password,  role: "admin" }, process.env.JWT_SECRET, {
         expiresIn: "1h",
       });
       res.status(200).json({
